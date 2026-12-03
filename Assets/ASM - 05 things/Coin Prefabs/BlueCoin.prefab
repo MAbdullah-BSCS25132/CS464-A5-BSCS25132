@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5344266928057437310}
   - component: {fileID: 5686217661412773888}
   - component: {fileID: 1083552712076617808}
-  - component: {fileID: 2881079813461839622}
+  - component: {fileID: 5046679504713339638}
   m_Layer: 0
   m_Name: BlueCoin
   m_TagString: BlueCoin
@@ -115,7 +115,7 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
---- !u!114 &2881079813461839622
+--- !u!114 &5046679504713339638
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -124,7 +124,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 6452608324374532032}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e938936f6f89c84ba94a8de7c71f22d, type: 3}
+  m_Script: {fileID: 11500000, guid: 62dd9ba3b914af749805f0d63bd92c3c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  spinSpeed: 90
+  m_EditorClassIdentifier: Assembly-CSharp::PickupSpin
+  degreesPerSecond: 90
+  bobHeight: 0.12
+  bobSpeed: 1.5
+  bobPhase: 0
