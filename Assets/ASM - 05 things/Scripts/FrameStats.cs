@@ -34,10 +34,7 @@ public class FrameStats : MonoBehaviour
         if (dt > worst) worst = dt;
 
         if (timer < 0.25f) return; // build the text only 4 times a second
-
-        label.text = "Frame " + (sum / frames * 1000f).ToString("F1") + " ms (worst " + (worst * 1000f).ToString("F1") + ")\n"
-                   + "Batches " + batches.LastValue + "\n"
-                   + "GC " + gcAlloc.LastValue + " B";
+        label.SetText("Frame {0:1} ms (worst {1:1})\nBatches {2:0}\nGC {3:0} B", sum / frames * 1000f, worst * 1000f, (float)batches.LastValue, (float)gcAlloc.LastValue);
 
         timer = 0f; sum = 0f; worst = 0f; frames = 0;
     }

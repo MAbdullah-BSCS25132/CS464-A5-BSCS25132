@@ -5,7 +5,7 @@ using System.Collections;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
-
+    int lastSecond = -1;
     public GameObject restartPanel;
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI liveScoreText;
@@ -52,6 +52,8 @@ public class GameManager : MonoBehaviour
         playerHealth = p.GetComponent<Health>();
         playerRb = p.GetComponent<Rigidbody>();
         startPos = p.transform.position; // we respawn here
+
+        heartsText.text = "Hearts: " + playerHealth.current;
         livesText.text = "Lives: " + lives;
     }
     void Update()
@@ -66,14 +68,20 @@ public class GameManager : MonoBehaviour
             EndGame("Time's Up! :(");
         }
 
-        timerText.text = "Time: " + Mathf.CeilToInt(timeLeft);
+        //timerText.text = "Time: " + Mathf.CeilToInt(timeLeft);
+        int sec = Mathf.CeilToInt(timeLeft);
+        if (sec != lastSecond)
+        {
+            lastSecond = sec;
+            timerText.SetText("Time: {0:0}", sec);
+        }
     }
     public void CoinCollected(int score)
     {
         if (gameOver) return;
-        heartsText.text = "Hearts: " + Mathf.Max(playerHealth.current, 0);
+        //heartsText.text = "Hearts: " + Mathf.Max(playerHealth.current, 0);
 
-        if (Input.GetKeyDown(KeyCode.H)) playerHealth.TakeDamage(1); // TEST ONLY, delete later
+        //if (Input.GetKeyDown(KeyCode.H)) playerHealth.TakeDamage(1); // TEST ONLY, delete later
 
         playerScore = score;
         Debug.Log("Score: " + score);

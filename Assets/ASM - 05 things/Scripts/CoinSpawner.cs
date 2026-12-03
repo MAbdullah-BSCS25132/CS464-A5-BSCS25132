@@ -54,7 +54,7 @@ public class CoinSpawner : MonoBehaviour
         for (int i = 0; i < coinCount; i++)
         {
             Vector3 pos = GetFreePosition();
-            Instantiate(coinPrefab, pos, coinPrefab.transform.rotation);
+            CoinPool.Instance.Rent(pos, coinPrefab.transform.rotation);
             yield return new WaitForSeconds(spawnDelay);
         }
     }

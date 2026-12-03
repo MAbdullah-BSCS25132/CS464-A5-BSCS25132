@@ -43,7 +43,7 @@ public class BallController : MonoBehaviour
     {
         if (other.CompareTag("Coin"))
         {
-            Destroy(other.gameObject);
+            CoinPool.Instance.Return(other.gameObject);
             audioSource.PlayOneShot(coinSound);
             score++;
             GameManager.instance.CoinCollected(score);
