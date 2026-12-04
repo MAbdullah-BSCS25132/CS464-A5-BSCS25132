@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -21,6 +22,9 @@ public class LevelLighting : MonoBehaviour
     };
 
     public Light sun; // leave empty, the script finds the Directional Light
+    public float riseSeconds = 1.5f;   // how long the sun takes to come up
+    public float doorAtSeconds = 0.9f; // when the door opens
+    float targetIntensity;
 
     static Color Hex(string hex)
     {
@@ -48,6 +52,34 @@ public class LevelLighting : MonoBehaviour
         RenderSettings.fogDensity = look.fogDensity;
 
         sun.color = Hex(look.sun);
-        sun.intensity = look.intensity;
+        targetIntensity = look.intensity;
+        sun.intensity = 0f; // start dark, the coroutine brings it up
+    }
+    void Start()
+    {
+        StartCoroutine(SunRise());
+        StartCoroutine(OpenDoor());
+    }
+
+    IEnumerator SunRise()
+    {
+        float t = 0f;
+        while (t < riseSeconds)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, t / riseSeconds);
+            sun.intensity = Mathf.Lerp(0f, targetIntensity, k);
+            yield return null; // wait one frame, so the player can move
+        }
+        sun.intensity = targetIntensity;
+    }
+
+    IEnumerator OpenDoor()
+    {
+        Door door = FindAnyObjectByType<Door>();
+        if (door == null) yield break; // levels without a door skip this
+
+        yield return new WaitForSeconds(doorAtSeconds);
+        door.SetOpen(true); // same method the E key uses
     }
 }
